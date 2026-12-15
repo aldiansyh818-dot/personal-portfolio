@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Aldiansyah | Personal Portfolio</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            poppins: ["Poppins", "sans-serif"],
+          },
+          colors: {
+            dark: "#07111f",
+            dark2: "#0d1b2a",
+            neon: "#22d3ee",
+            neonGreen: "#39ff88",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #07111f;
+      color: white;
+    }
+
+    .glow {
+      box-shadow:
+        0 0 10px rgba(34, 211, 238, 0.5),
+        0 0 30px rgba(34, 211, 238, 0.2);
+    }
+
+    .neon-text {
+      text-shadow: 0 0 15px rgba(34, 211, 238, 0.7);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #22d3ee, #39ff88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-8px);
+      border-color: #22d3ee;
+      box-shadow: 0 10px 30px rgba(34, 211, 238, 0.15);
+    }
+
+    .hero-bg {
+      background:
+        radial-gradient(circle at top left, rgba(34, 211, 238, 0.15), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(57, 255, 136, 0.1), transparent 30%);
+    }
+
+    .skill-bar {
+      transition: width 1.5s ease-in-out;
+    }
+    /* ================= ANIMASI SCROLL ================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Efek hover pada kartu */
+.hover-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-card:hover {
+  transform: translateY(-8px);
+}
+
+/* ================= SMOOTH SCROLL ================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+/* Menghormati pengaturan reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ================= SCROLL REVEAL ================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.active {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+  </style>
+</head>
+
+<body class="bg-dark">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-dark/90 backdrop-blur-md border-b border-slate-800">
+    <nav class="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
+
+      <!-- Logo -->
+      <a href="#home" class="text-2xl font-bold">
+        <span class="text-white">&lt;</span>
+        <span class="gradient-text">Aldi</span>
+        <span class="text-white">/&gt;</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-7 text-sm text-gray-300">
+        <a href="#home" class="hover:text-neon transition">Home</a>
+        <a href="#about" class="hover:text-neon transition">Tentang</a>
+        <a href="#skills" class="hover:text-neon transition">Skills</a>
+        <a href="#projects" class="hover:text-neon transition">Projects</a>
+        <a href="#dreams">My Dreams & Goals</a>
+        <a href="#solutions">My Business</a>
+        <a href="#contact" class="hover:text-neon transition">Contact</a>
+      </div>
+
+      <!-- Mobile Button -->
+      <button
+        id="menuBtn"
+        class="md:hidden text-neon text-xl"
+        aria-label="Menu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobileMenu"
+      class="hidden md:hidden bg-dark2 border-t border-slate-800 px-5 py-5"
+    >
+      <div class="flex flex-col gap-4 text-gray-300">
+        <a href="#home" class="mobile-link hover:text-neon">Home</a>
+        <a href="#about" class="mobile-link hover:text-neon">Tentang Saya</a>
+        <a href="#skills" class="mobile-link hover:text-neon">Skills</a>
+        <a href="#projects" class="mobile-link hover:text-neon">Projects</a>
+        <a href="#dreams" class="...">
+  My Dreams & Goals
+</a>
+        <a href="#solutions" class="mobile-link hover:text-neon">My Business</a>
+        <a href="#contact" class="mobile-link hover:text-neon">Contact</a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ================= HERO ================= -->
+  <section
+    id="home"
+    class="min-h-screen flex items-center hero-bg pt-24"
+  >
+    <div class="max-w-6xl mx-auto px-5 w-full">
+
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+
+        <!-- Hero Text -->
+        <div>
+
+          <p class="text-neon font-medium mb-3">
+            👋 Halo, saya
+          </p>
+
+          <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">
+            ALDI<span class="gradient-text">ANSYAH</span>
+          </h1>
+
+          <h2 class="text-xl md:text-2xl text-gray-300 mt-5">
+            Student of
+            <span class="text-neon font-semibold">
+              Teknik Jaringan Komputer & Telekomunikasi
+            </span>
+          </h2>
+
+          <p class="text-gray-400 mt-5 leading-relaxed max-w-xl">
+            Saya tertarik dengan dunia teknologi, terutama
+            <span class="text-white">infrastruktur jaringan</span>,
+            konfigurasi perangkat, administrasi sistem, dan troubleshooting.
+            Saya terus belajar untuk membangun kemampuan di dunia IT.
+          </p>
+
+          <!-- Buttons -->
+          <div class="flex flex-wrap gap-4 mt-8">
+
+            <a
+              href="#projects"
+              class="px-6 py-3 rounded-xl bg-neon text-dark font-semibold hover:scale-105 transition glow"
+            >
+              <i class="fa-solid fa-code mr-2"></i>
+              Lihat Project
+            </a>
+
+            <a
+              href="#contact"
+              class="px-6 py-3 rounded-xl border border-neon text-neon hover:bg-neon hover:text-dark transition"
+            >
+              Hubungi Saya
+            </a>
+
+          </div>
+
+          <!-- Social -->
+          <div class="flex gap-5 mt-8 text-xl">
+
+           
+
+            <a
+  href="https://www.instagram.com/aldi.sky_/"
+  target="_blank"
+  class="text-gray-400 hover:text-neon transition"
+  aria-label="Instagram"
+>
+  <i class="fa-brands fa-instagram"></i>
+</a>
+
+            
+          </div>
+
+        </div>
+
+
+        
+<!-- Hero Card - Responsive -->
+<div class="flex justify-center w-full px-2">
+
+  <div class="relative w-full max-w-[320px] min-h-[420px]
+              rounded-3xl border border-neon/40
+              bg-dark2 p-6 flex flex-col items-center
+              justify-center glow">
+
+    <!-- Background Gradient -->
+    <div class="absolute inset-0 rounded-3xl
+                bg-gradient-to-br from-neon/10
+                to-neonGreen/10 pointer-events-none"></div>
+
+    <!-- Profile Content -->
+    <div class="relative z-10 w-full text-center">
+
+      <!-- Profile Photo -->
+      <img
+        src="images/profil.jpeg"
+        alt="Foto Profil Aldiansyah"
+        class="w-44 h-56 sm:w-48 sm:h-60
+               mx-auto object-contain
+               rounded-2xl border-2 border-neon
+               shadow-lg mb-5"
+      />
+
+      <!-- Name -->
+      <h3 class="text-2xl font-bold text-white">
+        Aldiansyah
+      </h3>
+
+      <!-- Description -->
+      <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+        Network & Technology Student
+      </p>
+
+      <!-- Decorative Line -->
+      <div class="w-16 h-1 bg-neon rounded-full mx-auto mt-5"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+      <!-- School Info -->
+      <div class="mt-14 grid sm:grid-cols-3 gap-5">
+
+        <div class="bg-dark2 border border-slate-800 rounded-xl p-5">
+          <i class="fa-solid fa-school text-neon text-xl"></i>
+          <p class="text-gray-500 text-sm mt-3">Sekolah</p>
+          <h3 class="font-semibold mt-1">
+            SMKN 2 CIKARANG BARAT
+          </h3>
+        </div>
+
+        <div class="bg-dark2 border border-slate-800 rounded-xl p-5">
+          <i class="fa-solid fa-network-wired text-neon text-xl"></i>
+          <p class="text-gray-500 text-sm mt-3">Jurusan</p>
+          <h3 class="font-semibold mt-1">
+            TJKT
+          </h3>
+        </div>
+
+        <div class="bg-dark2 border border-slate-800 rounded-xl p-5">
+          <i class="fa-solid fa-microchip text-neon text-xl"></i>
+          <p class="text-gray-500 text-sm mt-3">Fokus</p>
+          <h3 class="font-semibold mt-1">
+            Network & Technology
+          </h3>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="py-24 bg-dark2 reveal">
+
+    <div class="max-w-6xl mx-auto px-5">
+
+      <!-- Title -->
+      <div class="text-center mb-14">
+
+        <p class="text-neon font-medium">
+          ABOUT ME
+        </p>
+
+        <h2 class="text-4xl font-bold mt-2">
+          Tentang <span class="gradient-text">Saya</span>
+        </h2>
+
+      </div>
+
+
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+
+        <!-- Left -->
+        <div
+          class="bg-dark border border-slate-800 rounded-2xl p-8 card-hover"
+        >
+
+          <h3 class="text-2xl font-bold mb-5">
+            👨‍💻 Siapa Saya?
+          </h3>
+
+          <p class="text-gray-400 leading-relaxed mb-4">
+            Saya adalah seorang siswa dari
+            <span class="text-white font-medium">
+              SMKN 2 Cikarang Barat
+            </span>
+            dengan jurusan
+            <span class="text-neon">
+              Teknik Jaringan Komputer dan Telekomunikasi (TJKT).
+            </span>
+          </p>
+
+          <p class="text-gray-400 leading-relaxed">
+            Saya memiliki ketertarikan untuk mempelajari konfigurasi jaringan,
+            administrasi sistem, troubleshooting perangkat, dan berbagai
+            perkembangan teknologi. Saya juga terus mengembangkan kemampuan
+            di bidang web dan teknologi digital.
+          </p>
+
+        </div>
+
+
+        <!-- Right -->
+        <div class="grid gap-5">
+
+          <div
+            class="flex gap-5 bg-dark border border-slate-800 p-6 rounded-2xl card-hover"
+          >
+            <div class="text-neon text-2xl">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-lg">
+                Fokus Teknologi
+              </h4>
+
+              <p class="text-gray-400 text-sm mt-1">
+                Jaringan komputer, konfigurasi perangkat, sistem operasi,
+                dan teknologi digital.
+              </p>
+            </div>
+          </div>
+
+
+          <div
+            class="flex gap-5 bg-dark border border-slate-800 p-6 rounded-2xl card-hover"
+          >
+            <div class="text-neonGreen text-2xl">
+              <i class="fa-solid fa-dumbbell"></i>
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-lg">
+                Hobi Gym
+              </h4>
+
+              <p class="text-gray-400 text-sm mt-1">
+                Selain teknologi, saya juga memiliki hobi gym untuk menjaga
+                kesehatan, kebugaran, dan meningkatkan kedisiplinan.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      <!-- Tujuan Saya -->
+<div class="bg-dark2 p-6 rounded-2xl border border-slate-800 hover:border-neon transition duration-300">
+    <div class="flex items-start gap-4">
+
+        <div class="text-neon text-2xl">
+            <i class="fa-solid fa-rocket"></i>
+        </div>
+
+        <div>
+            <h4 class="font-semibold text-lg">
+                🚀 Tujuan Saya
+            </h4>
+
+            <p class="text-gray-400 text-sm mt-1">
+                Terus belajar dan mengembangkan kemampuan di bidang teknologi untuk menjadi profesional serta menciptakan solusi digital yang bermanfaat.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+    </div><!-- Tambahan Tentang Saya: Minat, Tujuan Karier, dan Karakter -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+
+  <!-- Minat & Bidang yang Dipelajari -->
+  <div class="bg-card border border-gray-800 rounded-2xl p-6 hover:border-neon transition">
+    <div class="text-4xl mb-4">💻</div>
+
+    <h3 class="text-xl font-bold text-white mb-4">
+      Minat & Bidang yang Dipelajari
+    </h3>
+
+    <ul class="space-y-2 text-gray-400">
+      <li>✓ Jaringan Komputer</li>
+      <li>✓ Server & System Administration</li>
+      <li>✓ Web Development</li>
+      <li>✓ Cyber Security</li>
+      <li>✓ Fiber Optic</li>
+    </ul>
+  </div>
+
+
+  <!-- Tujuan Karier -->
+  <div class="bg-card border border-gray-800 rounded-2xl p-6 hover:border-neon transition">
+    <div class="text-4xl mb-4">🚀</div>
+
+    <h3 class="text-xl font-bold text-white mb-4">
+      Tujuan Karier
+    </h3>
+
+    <ul class="space-y-2 text-gray-400">
+      <li>✓ Network Administrator</li>
+      <li>✓ IT Support</li>
+      <li>✓ System Administrator</li>
+      <li>✓ Web Developer</li>
+      <li>✓ Cyber Security Specialist</li>
+      <li>✓ Fiber Optic Technician</li>
+    </ul>
+  </div>
+
+
+  <!-- Karakter & Kelebihan -->
+  <div class="bg-card border border-gray-800 rounded-2xl p-6 hover:border-neon transition">
+    <div class="text-4xl mb-4">⭐</div>
+
+    <h3 class="text-xl font-bold text-white mb-4">
+      Karakter & Kelebihan
+    </h3>
+
+    <ul class="space-y-2 text-gray-400">
+      <li>✓ Cepat belajar hal baru</li>
+      <li>✓ Teliti dalam mengerjakan tugas</li>
+      <li>✓ Suka memecahkan masalah</li>
+      <li>✓ Mampu bekerja sama dalam tim</li>
+      <li>✓ Memiliki rasa ingin tahu tinggi terhadap teknologi</li>
+    </ul>
+  </div>
+
+</div>
+  </section>
+
+<!-- ================= MY DREAMS & GOALS ================= -->
+<section id="dreams" class="py-20 md:py-24 bg-dark reveal">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <!-- Heading -->
+    <div class="text-center mb-12">
+      <p class="text-neon font-medium tracking-widest">
+        MY DREAMS & GOALS
+      </p>
+
+      <h2 class="text-3xl md:text-4xl font-bold mt-3">
+        Impian & <span class="gradient-text">Tujuan Hidup Saya</span>
+      </h2>
+
+      <p class="text-gray-400 max-w-2xl mx-auto mt-4 leading-relaxed">
+        Bukan hanya tentang apa yang ingin saya miliki,
+        tetapi juga tentang siapa yang ingin saya jadi.
+      </p>
+    </div>
+
+    <!-- Dreams Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Dream 1 -->
+      <div class="bg-dark2 border border-slate-800 rounded-2xl p-6 hover-card">
+        <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-neon text-2xl mb-4">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">
+          Sukses di Bidang Teknologi
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Terus mengembangkan kemampuan dan menjadi profesional
+          yang sukses di dunia teknologi.
+        </p>
+      </div>
+
+      <!-- Dream 2 -->
+      <div class="bg-dark2 border border-slate-800 rounded-2xl p-6 hover-card">
+        <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-neon text-2xl mb-4">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">
+          Membangun VELTRIX DIGITAL
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Mengembangkan bisnis digital yang kreatif,
+          profesional, dan bermanfaat bagi banyak orang.
+        </p>
+      </div>
+
+      <!-- Dream 3 -->
+      <div class="bg-dark2 border border-slate-800 rounded-2xl p-6 hover-card">
+        <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-neon text-2xl mb-4">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">
+          Memiliki Penghasilan Sendiri
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Membangun kemandirian melalui keterampilan,
+          karya, dan usaha yang saya kembangkan.
+        </p>
+      </div>
+
+      <!-- Dream 4 -->
+      <div class="bg-dark2 border border-slate-800 rounded-2xl p-6 hover-card">
+        <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-neon text-2xl mb-4">
+          <i class="fa-solid fa-laptop"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">
+          Membeli Perangkat Impian
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Membeli laptop dan perangkat teknologi impian
+          dari hasil usaha sendiri.
+        </p>
+      </div>
+
+      <!-- Dream 5 -->
+      <div class="bg-dark2 border border-slate-800 rounded-2xl p-6 hover-card">
+        <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-neon text-2xl mb-4">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">
+          Membahagiakan Orang Tua
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Menjadi pribadi yang membanggakan dan dapat
+          memberikan kebahagiaan kepada orang tua.
+        </p>
+      </div>
+
+      <!-- Dream 6 -->
+      <div class="bg-dark2 border border-slate-800 rounded-2xl p-6 hover-card">
+        <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-neon text-2xl mb-4">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">
+          Melanjutkan Pendidikan
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Terus belajar dan melanjutkan pendidikan
+          ke jenjang yang lebih tinggi.
+        </p>
+      </div>
+
+      <!-- Dream 7 -->
+      <div class="bg-dark2 border border-slate-800 rounded-2xl p-6 hover-card sm:col-span-2 lg:col-span-3">
+        <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-neon text-2xl mb-4">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">
+          Mencapai Kebebasan Finansial
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Membangun masa depan yang stabil, mandiri,
+          dan memiliki kemampuan mengelola keuangan dengan baik.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Closing Quote -->
+    <div class="mt-12 text-center">
+      <p class="text-neon font-semibold">
+        "Dream Big. Start Small. Stay Consistent."
+      </p>
+      <p class="text-gray-500 text-sm mt-2">
+        Setiap impian dimulai dari langkah kecil hari ini.
+      </p>
+    </div>
+
+  </div>
+</section>
+<!-- ================= END MY DREAMS & GOALS ================= -->
+
+
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" class="py-24 bg-dark2 reveal">
+
+    <div class="max-w-6xl mx-auto px-5">
+
+      <div class="text-center mb-14">
+
+        <p class="text-neon font-medium">
+          MY SKILLS
+        </p>
+
+        <h2 class="text-4xl font-bold mt-2">
+          Keahlian <span class="gradient-text">Teknologi</span>
+        </h2>
+
+      </div>
+
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Skill 1 -->
+        <div class="bg-dark2 border border-slate-800 rounded-2xl p-6">
+
+          <div class="flex justify-between mb-3">
+            <span>
+              <i class="fa-solid fa-network-wired text-neon mr-2"></i>
+              Konfigurasi Jaringan
+            </span>
+
+            <span class="text-neon">85%</span>
+          </div>
+
+          <div class="w-full bg-slate-800 rounded-full h-3">
+            <div class="skill-bar bg-neon h-3 rounded-full" style="width: 85%"></div>
+          </div>
+
+          <p class="text-gray-500 text-sm mt-3">
+            Cisco, MikroTik, IP Addressing, Routing & Switching
+          </p>
+
+        </div>
+
+
+        <!-- Skill 2 -->
+        <div class="bg-dark2 border border-slate-800 rounded-2xl p-6">
+
+          <div class="flex justify-between mb-3">
+            <span>
+              <i class="fa-solid fa-screwdriver-wrench text-neon mr-2"></i>
+              Troubleshooting
+            </span>
+
+            <span class="text-neon">80%</span>
+          </div>
+
+          <div class="w-full bg-slate-800 rounded-full h-3">
+            <div class="skill-bar bg-neon h-3 rounded-full" style="width: 80%"></div>
+          </div>
+
+          <p class="text-gray-500 text-sm mt-3">
+            Analisis masalah perangkat keras dan jaringan
+          </p>
+
+        </div>
+
+
+        <!-- Skill 3 -->
+        <div class="bg-dark2 border border-slate-800 rounded-2xl p-6">
+
+          <div class="flex justify-between mb-3">
+            <span>
+              <i class="fa-solid fa-shield-halved text-neonGreen mr-2"></i>
+              Keamanan Jaringan
+            </span>
+
+            <span class="text-neonGreen">70%</span>
+          </div>
+
+          <div class="w-full bg-slate-800 rounded-full h-3">
+            <div class="skill-bar bg-neonGreen h-3 rounded-full" style="width: 70%"></div>
+          </div>
+
+          <p class="text-gray-500 text-sm mt-3">
+            Dasar keamanan jaringan dan konfigurasi keamanan
+          </p>
+
+        </div>
+
+
+        <!-- Skill 4 -->
+        <div class="bg-dark2 border border-slate-800 rounded-2xl p-6">
+
+          <div class="flex justify-between mb-3">
+            <span>
+              <i class="fa-solid fa-code text-neonGreen mr-2"></i>
+              Web Dasar
+            </span>
+
+            <span class="text-neonGreen">75%</span>
+          </div>
+
+          <div class="w-full bg-slate-800 rounded-full h-3">
+            <div class="skill-bar bg-neonGreen h-3 rounded-full" style="width: 75%"></div>
+          </div>
+
+          <p class="text-gray-500 text-sm mt-3">
+            HTML, CSS, JavaScript & Google Apps Script
+          </p>
+
+        </div>
+
+
+        <!-- Skill 5 -->
+        <div class="bg-dark2 border border-slate-800 rounded-2xl p-6 md:col-span-2">
+
+          <div class="flex justify-between mb-3">
+            <span>
+              <i class="fa-brands fa-windows text-neon mr-2"></i>
+              Manajemen Sistem Operasi
+            </span>
+
+            <span class="text-neon">75%</span>
+          </div>
+
+          <div class="w-full bg-slate-800 rounded-full h-3">
+            <div class="skill-bar bg-neon h-3 rounded-full" style="width: 75%"></div>
+          </div>
+
+          <p class="text-gray-500 text-sm mt-3">
+            Windows, Windows Server, VirtualBox dan administrasi sistem dasar
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects" class="py-24 bg-dark2">
+
+    <div class="max-w-6xl mx-auto px-5">
+
+      <div class="text-center mb-14">
+
+        <p class="text-neon font-medium">
+          MY PROJECTS
+        </p>
+
+        <h2 class="text-4xl font-bold mt-2">
+          Proyek & <span class="gradient-text">Pengalaman</span>
+        </h2>
+
+        <p class="text-gray-400 mt-4">
+          Beberapa proyek dan praktik yang pernah saya kerjakan.
+        </p>
+
+      </div>
+
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+
+        <!-- Project 1 -->
+        <div
+          class="bg-dark border border-slate-800 rounded-2xl overflow-hidden card-hover"
+        >
+
+          <div class="h-44 bg-gradient-to-br from-neon/30 to-blue-900/20 flex items-center justify-center">
+            <i class="fa-solid fa-computer text-6xl text-neon"></i>
+          </div>
+
+          <div class="p-6">
+
+            <span class="text-xs text-neon">
+              HARDWARE
+            </span>
+
+            <h3 class="text-xl font-semibold mt-2">
+              Perakitan PC
+            </h3>
+
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              Praktik perakitan komputer, pemasangan komponen, instalasi sistem
+              operasi, dan pengecekan perangkat.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Project 2 -->
+        <div
+          class="bg-dark border border-slate-800 rounded-2xl overflow-hidden card-hover"
+        >
+
+          <div class="h-44 bg-gradient-to-br from-green-500/20 to-cyan-500/20 flex items-center justify-center">
+            <i class="fa-solid fa-router text-6xl text-neonGreen"></i>
+          </div>
+
+          <div class="p-6">
+
+            <span class="text-xs text-neonGreen">
+              NETWORKING
+            </span>
+
+            <h3 class="text-xl font-semibold mt-2">
+              Konfigurasi Router & Switch
+            </h3>
+
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              Konfigurasi IP Address, routing, switch, dan pengujian
+              koneksi antar perangkat jaringan.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Project 3 -->
+        <div
+          class="bg-dark border border-slate-800 rounded-2xl overflow-hidden card-hover"
+        >
+
+          <div class="h-44 bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center">
+            <i class="fa-solid fa-file-lines text-6xl text-neon"></i>
+          </div>
+
+          <div class="p-6">
+
+            <span class="text-xs text-neon">
+              DOCUMENTATION
+            </span>
+
+            <h3 class="text-xl font-semibold mt-2">
+              Laporan & Praktik Kelompok
+            </h3>
+
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              Membuat dokumentasi praktik, laporan konfigurasi, dan
+              mengerjakan berbagai proyek teknologi bersama kelompok.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Project 4 -->
+        <div
+          class="bg-dark border border-slate-800 rounded-2xl overflow-hidden card-hover"
+        >
+
+          <div class="h-44 bg-gradient-to-br from-cyan-500/20 to-green-500/20 flex items-center justify-center">
+            <i class="fa-solid fa-server text-6xl text-neonGreen"></i>
+          </div>
+
+          <div class="p-6">
+
+            <span class="text-xs text-neonGreen">
+              SYSTEM
+            </span>
+
+            <h3 class="text-xl font-semibold mt-2">
+              Windows Server & RDP
+            </h3>
+
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              Praktik virtualisasi Windows Server, konfigurasi jaringan,
+              dan remote desktop menggunakan VirtualBox.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Project 5 -->
+        <div
+          class="bg-dark border border-slate-800 rounded-2xl overflow-hidden card-hover"
+        >
+
+          <div class="h-44 bg-gradient-to-br from-orange-500/20 to-pink-500/20 flex items-center justify-center">
+            <i class="fa-solid fa-globe text-6xl text-neon"></i>
+          </div>
+
+          <div class="p-6">
+
+            <span class="text-xs text-neon">
+              WEB DEVELOPMENT
+            </span>
+
+            <h3 class="text-xl font-semibold mt-2">
+              Website & Google Apps Script
+            </h3>
+
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              Membuat website sederhana dan aplikasi berbasis Google Sheets
+              menggunakan Google Apps Script.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Coming Soon -->
+        <div
+          class="bg-dark border border-dashed border-slate-700 rounded-2xl flex flex-col justify-center items-center p-6 text-center min-h-[300px]"
+        >
+
+          <i class="fa-solid fa-plus text-3xl text-gray-600"></i>
+
+          <h3 class="font-semibold mt-4">
+            Project Berikutnya
+          </h3>
+
+          <p class="text-gray-500 text-sm mt-2">
+            Masih terus belajar dan mengembangkan kemampuan, proyek berikutnya akan segera hadir.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+  
+<!-- ================= MY BUSINESS ================= -->
+<section id="solutions" class="py-24 bg-dark reveal">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <!-- BRAND INTRO -->
+    <div class="text-center mb-14">
+
+      <p class="text-neon font-semibold tracking-widest">
+        MY DIGITAL BUSINESS
+      </p>
+
+      <h2 class="text-4xl md:text-5xl font-extrabold mt-3">
+        VELTRIX <span class="gradient-text">DIGITAL</span>
+      </h2>
+
+      <p class="text-gray-400 max-w-2xl mx-auto mt-5 leading-relaxed">
+        Membangun solusi digital melalui website modern,
+        aplikasi web, dan otomatisasi untuk membantu kebutuhan bisnis.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 mt-6">
+        <span class="px-4 py-2 rounded-full bg-dark2 border border-slate-700 text-sm text-neon">
+          <i class="fa-solid fa-code mr-2"></i>Web Development
+        </span>
+
+        <span class="px-4 py-2 rounded-full bg-dark2 border border-slate-700 text-sm text-neonGreen">
+          <i class="fa-solid fa-gears mr-2"></i>Digital Automation
+        </span>
+      </div>
+
+    </div>
+
+    <!-- DIGITAL SERVICES -->
+    <div class="mb-20">
+
+      <div class="text-center mb-10">
+        <p class="text-neon font-medium">WHAT WE DO</p>
+        <h3 class="text-3xl font-bold mt-2">
+          Layanan <span class="gradient-text">Digital</span>
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+        <!-- SERVICE 1 -->
+        <div class="bg-dark2 border border-slate-800 rounded-2xl p-8 hover-card">
+
+          <div class="w-14 h-14 rounded-xl bg-cyan-400/10 flex items-center justify-center text-neon text-3xl mb-6">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Web Development
+          </h3>
+
+          <p class="text-gray-400 mb-6 leading-relaxed">
+            Pembuatan website modern, responsif, dan menarik
+            sesuai kebutuhan bisnis maupun personal.
+          </p>
+
+          <ul class="space-y-3 text-gray-400 text-sm">
+            <li>✓ Website Portofolio</li>
+            <li>✓ Landing Page</li>
+            <li>✓ Website UMKM</li>
+            <li>✓ Website Profil Bisnis</li>
+            <li>✓ Katalog Produk Online</li>
+          </ul>
+
+        </div>
+
+        <!-- SERVICE 2 -->
+        <div class="bg-dark2 border border-slate-800 rounded-2xl p-8 hover-card">
+
+          <div class="w-14 h-14 rounded-xl bg-green-400/10 flex items-center justify-center text-neonGreen text-3xl mb-6">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Google Apps Script & Automation
+          </h3>
+
+          <p class="text-gray-400 mb-6 leading-relaxed">
+            Pembuatan sistem digital sederhana berbasis
+            Google Sheets untuk membantu pengelolaan data.
+          </p>
+
+          <ul class="space-y-3 text-gray-400 text-sm">
+            <li>✓ Sistem Absensi</li>
+            <li>✓ Sistem Kas Kelas</li>
+            <li>✓ Pendataan Otomatis</li>
+            <li>✓ Dashboard Sederhana</li>
+            <li>✓ Pengelolaan Data</li>
+          </ul>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DEMO PROJECTS -->
+    <div>
+
+      <div class="text-center mb-10">
+        <p class="text-neon font-medium">OUR WORK</p>
+
+        <h3 class="text-3xl font-bold mt-2">
+          Demo <span class="gradient-text">Projects</span>
+        </h3>
+
+        <p class="text-gray-400 mt-4">
+          Beberapa contoh website yang telah dikembangkan
+          sebagai proyek digital VELTRIX.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <!-- PROJECT 1 -->
+        <div class="bg-dark2 border border-slate-800 rounded-2xl overflow-hidden hover-card">
+
+          <div class="h-44 bg-gradient-to-br from-blue-500/30 to-cyan-500/10 flex items-center justify-center">
+            <i class="fa-solid fa-store text-6xl text-neon"></i>
+          </div>
+
+          <div class="p-6">
+
+            <span class="text-xs text-neon font-semibold">
+              ONLINE CATALOG
+            </span>
+
+            <h4 class="text-xl font-bold mt-2">
+              VELTRIX TechStore
+            </h4>
+
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              Demo katalog produk teknologi dengan tampilan
+              modern dan fitur pencarian produk.
+            </p>
+
+            <a
+              href="https://aldiansyh818-dot.github.io/veltrix-online-catalog/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 mt-6 text-neon font-semibold text-sm hover:text-white transition"
+            >
+              Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="bg-dark2 border border-slate-800 rounded-2xl overflow-hidden hover-card">
+
+          <div class="h-44 bg-gradient-to-br from-cyan-500/20 to-green-500/10 flex items-center justify-center">
+            <i class="fa-solid fa-boxes-stacked text-6xl text-neonGreen"></i>
+          </div>
+
+          <div class="p-6">
+
+            <span class="text-xs text-neonGreen font-semibold">
+              INVENTORY SYSTEM
+            </span>
+
+            <h4 class="text-xl font-bold mt-2">
+              VELTRIX Inventory
+            </h4>
+
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              Demo dashboard pengelolaan inventaris untuk
+              membantu pencatatan data barang.
+            </p>
+
+            
+<a
+  href="https://aldiansyh818-dot.github.io/Veltrix-inventory1/"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="inline-flex items-center gap-2 mt-6 text-neon font-semibold text-sm hover:text-white transition"
+>
+  Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+
+          </div>
+        </div>
+
+        <!-- PROJECT 3 -->
+        <div class="bg-dark2 border border-slate-800 rounded-2xl overflow-hidden hover-card">
+
+          <div class="h-44 bg-gradient-to-br from-purple-500/20 to-pink-500/10 flex items-center justify-center">
+            <i class="fa-solid fa-scissors text-6xl text-purple-300"></i>
+          </div>
+
+          <div class="p-6">
+
+            <span class="text-xs text-purple-300 font-semibold">
+              BUSINESS WEBSITE
+            </span>
+
+            <h4 class="text-xl font-bold mt-2">
+              Gentlemen Barbershop
+            </h4>
+
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              Contoh website profil bisnis barbershop
+              dengan tampilan modern dan elegan.
+            </p>
+
+            <a
+              href="https://aldiansyh818-dot.github.io/gentlemen-barbershop/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 mt-6 text-neon font-semibold text-sm hover:text-white transition"
+            >
+              Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTACT CTA -->
+    <div class="mt-16 text-center bg-dark2 border border-slate-800 rounded-2xl p-8 md:p-12">
+
+      <h3 class="text-2xl md:text-3xl font-bold">
+        Punya Ide Digital?
+      </h3>
+
+      <p class="text-gray-400 mt-4 max-w-xl mx-auto">
+        Mari wujudkan ide kamu menjadi solusi digital
+        bersama VELTRIX DIGITAL.
+      </p>
+
+      <a
+        href="https://www.instagram.com/veltrixdigital.id/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 mt-7 px-7 py-3 rounded-xl bg-neon text-dark font-bold hover:scale-105 transition glow"
+      >
+        <i class="fa-brands fa-instagram"></i>
+        Konsultasi via Instagram
+      </a>
+
+    </div>
+
+  </div>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="py-20 md:py-24 bg-dark2 reveal">
+
+  <div class="max-w-4xl mx-auto px-5">
+
+    <!-- Contact Heading -->
+    <div class="text-center mb-10">
+
+      <p class="text-neon font-medium tracking-widest">
+        GET IN TOUCH
+      </p>
+
+      <h2 class="text-3xl md:text-4xl font-bold mt-3">
+        Hubungi <span class="gradient-text">Saya</span>
+      </h2>
+
+      <p class="text-gray-400 mt-4 max-w-xl mx-auto leading-relaxed">
+        Punya pertanyaan, ide, atau ingin berkolaborasi?
+        Silakan hubungi saya melalui Instagram.
+      </p>
+
+    </div>
+
+    <!-- Instagram Contact Card -->
+    <div class="max-w-md mx-auto bg-dark border border-slate-800
+                rounded-2xl p-7 md:p-9 text-center
+                hover:border-neon transition duration-300">
+
+      <div class="w-16 h-16 mx-auto rounded-2xl
+                  bg-cyan-400/10 flex items-center
+                  justify-center text-neon text-3xl mb-5">
+
+        <i class="fa-brands fa-instagram"></i>
+
+      </div>
+
+      <h3 class="text-xl font-bold">
+        Instagram Pribadi
+      </h3>
+
+      <p class="text-neon mt-2 font-semibold">
+        @aldi.sky_
+      </p>
+
+      <p class="text-gray-400 text-sm mt-4 leading-relaxed">
+        Hubungi saya untuk bertanya, berdiskusi,
+        atau menjalin kolaborasi.
+      </p>
+
+      <a
+        href="https://www.instagram.com/aldi.sky_/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center gap-3
+               w-full mt-7 px-6 py-3 rounded-xl
+               bg-neon text-dark font-bold
+               hover:scale-105 transition duration-300">
+
+        <i class="fa-brands fa-instagram text-xl"></i>
+        Hubungi Saya
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- ================= END CONTACT ================= -->
+
+</section>
+<!-- ================= END MY BUSINESS ================= -->
+
+ <script>
+  const reveals = document.querySelectorAll(".reveal");
+
+  function revealOnScroll() {
+    const windowHeight = window.innerHeight;
+
+    reveals.forEach((element) => {
+      const elementTop = element.getBoundingClientRect().top;
+
+      if (elementTop < windowHeight - 100) {
+        element.classList.add("active");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+  // MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+const mobileLinks = document.querySelectorAll(".mobile-link");
+
+if (menuBtn && mobileMenu) {
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+
+    const isOpen = !mobileMenu.classList.contains("hidden");
+
+    menuBtn.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+  });
+
+  mobileLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.add("hidden");
+      menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+}
+
+/* ================= SCROLL REVEAL ANIMATION ================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const revealElements = document.querySelectorAll(".reveal");
+
+  // Jika browser tidak mendukung animasi observer
+  if (!("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => {
+      element.classList.add("active");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+  revealElements.forEach((element) => {
+    observer.observe(element);
+  });
+});
+
+</script>
+
+</body>
+</html>
+ 
+
+
+
+
+
+         
+
+
+            
